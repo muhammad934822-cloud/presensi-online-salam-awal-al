@@ -4,9 +4,8 @@ import { useEffect, useState } from "react";
 import type { MaintenanceFeed } from "@/lib/queries";
 
 const EVENT_LABEL: Record<string, string> = {
-  studium_generale: "Studium Generale",
-  mabit: "Mabit",
-  konsumsi: "Konsumsi",
+  kehadiran_grt_night: "Kehadiran GRT Night",
+  konsumsi_grt_night: "Konsumsi GRT Night",
 };
 
 /** Baris cadangan bila database tidak terjangkau (tetap terlihat seperti sistem). */
@@ -104,12 +103,12 @@ export default function MaintenanceLock({ feed }: { feed: MaintenanceFeed | null
             Server Ditutup Sementara
           </h1>
           <p className="mt-2 text-sm font-medium text-amber-300/90">
-            Salam Awal Al Uswah 1448 H
+            Gema Ramadhan Teladan 1448 H
           </p>
 
           <p className="mt-5 text-sm leading-relaxed text-slate-300/90">
-            Terima kasih telah berpartisipasi! Seluruh rangkaian kegiatan Mabit
-            Salam Awal Al Uswah 1448 H telah selesai dan sistem presensi resmi
+            Terima kasih telah berpartisipasi! Seluruh rangkaian kegiatan Gema Ramadhan Teladan
+            1448 H telah selesai dan sistem presensi resmi
             ditutup. Data kehadiran tersimpan aman.
           </p>
 
@@ -145,7 +144,7 @@ export default function MaintenanceLock({ feed }: { feed: MaintenanceFeed | null
 
           <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
             <p className="text-sm font-semibold text-white">
-              Sampai jumpa di SAA 1449 H 🕌
+              Sampai jumpa di GRT 1449 H 🕌
             </p>
             <p className="mt-1 text-xs text-slate-400">
               Untuk keperluan rekap &amp; dokumentasi, hubungi panitia.

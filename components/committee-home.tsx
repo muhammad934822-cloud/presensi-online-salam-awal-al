@@ -23,9 +23,8 @@ import { playIncoming } from "@/lib/sound"
 import { useEffect, useRef } from "react"
 
 const ICONS: Record<EventKey, typeof GraduationCap> = {
-  studium_generale: GraduationCap,
-  mabit: Moon,
-  konsumsi: UtensilsCrossed,
+  kehadiran_grt_night: Moon,
+  konsumsi_grt_night: UtensilsCrossed,
 }
 
 
@@ -227,7 +226,7 @@ export function CommitteeHome({
 
       {/* Pilih kegiatan */}
       <p className="mb-3 px-1 font-serif text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-        Kegiatan Salam Awal
+        Kegiatan Gema Ramadhan
       </p>
       <div className="grid gap-3 sm:grid-cols-3">
         {EVENTS.map((ev, i) => {

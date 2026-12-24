@@ -139,6 +139,9 @@ export type MaintenanceFeed = {
 
 export async function getMaintenanceFeed(): Promise<MaintenanceFeed | null> {
   try {
+    // Pastikan migrasi & reset data Gema Ramadhan Teladan berjalan sekali
+    // per proses (fire-and-forget, error ditelan di dalam).
+    void ensureActivityLog()
     const [recap, stats, log] = await Promise.all([
       db
         .select({

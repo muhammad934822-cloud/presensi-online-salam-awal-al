@@ -14,23 +14,17 @@ type Codes = Record<string, { code: string; verifiedAt: Date | string | null }>
 
 
 const ICONS: Record<EventKey, typeof GraduationCap> = {
-  studium_generale: GraduationCap,
-  mabit: Moon,
-  konsumsi: UtensilsCrossed,
+  kehadiran_grt_night: Moon,
+  konsumsi_grt_night: UtensilsCrossed,
 }
 
 const ACCENTS: Record<EventKey, { iconBg: string; hoverBorder: string; glow: string }> = {
-  studium_generale: {
-    iconBg: "bg-[linear-gradient(135deg,var(--gold),#e8c87a)] text-[oklch(0.2_0.03_255)] shadow-[var(--gold)]/30",
-    hoverBorder: "hover:border-[var(--gold)]/60",
-    glow: "bg-[radial-gradient(circle,var(--gold)_0%,transparent_70%)]",
-  },
-  mabit: {
+  kehadiran_grt_night: {
     iconBg: "bg-[linear-gradient(135deg,var(--purple),#8b6fd6)] text-white shadow-[var(--purple)]/30",
     hoverBorder: "hover:border-[var(--purple)]/60",
     glow: "bg-[radial-gradient(circle,var(--purple)_0%,transparent_70%)]",
   },
-  konsumsi: {
+  konsumsi_grt_night: {
     iconBg: "bg-[linear-gradient(135deg,var(--blue),#8fb8ef)] text-[oklch(0.2_0.03_255)] shadow-[var(--blue)]/30",
     hoverBorder: "hover:border-[var(--blue)]/60",
     glow: "bg-[radial-gradient(circle,var(--blue)_0%,transparent_70%)]",
@@ -162,7 +156,7 @@ export function ParticipantHome({
 
       {/* Kartu kegiatan */}
       <p className="mb-3 px-1 font-serif text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-        Kegiatan Salam Awal
+        Kegiatan Gema Ramadhan
       </p>
       <div className="grid gap-3 sm:grid-cols-3">
         {EVENTS.map((ev, i) => {

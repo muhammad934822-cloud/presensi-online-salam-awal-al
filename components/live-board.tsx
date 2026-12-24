@@ -20,9 +20,8 @@ type Recap = Record<string, { hadir: number; total: number }>
 type LatestRow = { event: string; nama: string; kelas: string; nomorPresensi: number; at: string }
 
 const EVENT_META: Record<EventKey, { label: string; icon: typeof GraduationCap; ring: string }> = {
-  studium_generale: { label: "Studium Generale", icon: GraduationCap, ring: "from-[var(--gold)] to-amber-300" },
-  mabit: { label: "Mabit", icon: Moon, ring: "from-indigo-400 to-[var(--purple)]" },
-  konsumsi: { label: "Konsumsi", icon: UtensilsCrossed, ring: "from-emerald-400 to-teal-300" },
+  kehadiran_grt_night: { label: "Kehadiran GRT Night", icon: Moon, ring: "from-indigo-400 to-[var(--purple)]" },
+  konsumsi_grt_night: { label: "Konsumsi GRT Night", icon: UtensilsCrossed, ring: "from-emerald-400 to-teal-300" },
 }
 
 /** Angka yang bergerak halus menuju nilai target (count-up). */
@@ -75,7 +74,7 @@ export function LiveBoardClient({ recaps, latest }: { recaps: Recap; latest: Lat
           <Radio className="h-3.5 w-3.5 animate-pulse" /> Papan Langsung
         </span>
         <h1 className="mt-4 font-serif text-4xl font-bold text-foreground sm:text-5xl">
-          Salam Awal Al <span className="bg-gradient-to-r from-[var(--gold)] via-amber-200 to-[var(--gold)] bg-clip-text text-transparent">Uswah</span> 1448 H
+          Gema Ramadhan <span className="bg-gradient-to-r from-[var(--gold)] via-amber-200 to-[var(--gold)] bg-clip-text text-transparent">Teladan</span> 1448 H
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">Kehadiran peserta ter-update otomatis setiap beberapa detik</p>
       </header>
@@ -154,7 +153,7 @@ export function LiveBoardClient({ recaps, latest }: { recaps: Recap; latest: Lat
         )}
       </section>
 
-      <footer className="pb-4 text-center text-xs text-muted-foreground">© Salam Awal Al Uswah 1448 H</footer>
+      <footer className="pb-4 text-center text-xs text-muted-foreground">© Gema Ramadhan Teladan 1448 H</footer>
     </div>
   )
 }

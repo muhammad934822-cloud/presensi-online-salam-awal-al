@@ -28,8 +28,8 @@ const fraunces = Fraunces({
 })
 
 export const metadata: Metadata = {
-  title: 'Presensi Salam Awal Al Uswah',
-  description: 'Presensi Salam Awal Al Uswah',
+  title: 'Presensi Gema Ramadhan Teladan',
+  description: 'Presensi Gema Ramadhan Teladan',
   generator: 'v0.app',
   manifest: '/manifest.json',
 }

@@ -566,7 +566,7 @@ main {
   }
 }
 
-/* ===== Halaman maintenance lock (SAA 1448 H) ===== */
+/* ===== Halaman maintenance lock (GRT 1448 H) ===== */
 @keyframes ml-marquee {
   from { transform: translateY(0); }
   to { transform: translateY(-50%); }

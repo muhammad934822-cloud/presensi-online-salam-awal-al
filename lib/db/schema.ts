@@ -47,11 +47,14 @@ export const activityLog = pgTable("activity_log", {
 export type Participant = typeof participants.$inferSelect
 export type Attendance = typeof attendance.$inferSelect
 
-export const EVENTS = ["studium_generale", "mabit", "konsumsi"] as const
+/* Kategori presensi Gema Ramadhan Teladan — hanya 2 kategori.
+   Key lama (studium_generale / mabit / konsumsi) sengaja TIDAK dipakai lagi;
+   seluruh data peserta & riwayat presensi lama dibersihkan saat deploy
+   melalui migrasi di lib/db/migrate.ts. */
+export const EVENTS = ["kehadiran_grt_night", "konsumsi_grt_night"] as const
 export type EventKey = (typeof EVENTS)[number]
 
 export const EVENT_LABELS: Record<EventKey, string> = {
-  studium_generale: "Studium Generale",
-  mabit: "Kehadiran MABIT",
-  konsumsi: "Konsumsi MABIT",
+  kehadiran_grt_night: "Kehadiran GRT Night",
+  konsumsi_grt_night: "Konsumsi GRT Night",
 }

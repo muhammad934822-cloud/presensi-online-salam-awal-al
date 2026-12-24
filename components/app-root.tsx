@@ -48,7 +48,7 @@ export function AppRoot({ participant, codes, committee, demoActive, recaps, acc
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {isPanitia
-              ? "Kamu sudah masuk sebagai panitia. Siap memverifikasi kehadiran Salam Awal Al Uswah hari ini?"
+              ? "Kamu sudah masuk sebagai panitia. Siap memverifikasi kehadiran Gema Ramadhan Teladan hari ini?"
               : "Akun presensimu aktif. Buka dashboard untuk menampilkan QR, melihat progres kehadiran, dan mengatur akunmu."}
           </p>
         </div>
@@ -102,23 +102,22 @@ export function AppRoot({ participant, codes, committee, demoActive, recaps, acc
         {/* Badge meriah */}
         <span className="surface ring-soft animate-rise inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-1.5 text-xs font-semibold text-foreground/90">
           <Sparkles className="h-3.5 w-3.5 text-[var(--gold)]" aria-hidden="true" />
-          Salam Awal Al Uswah — Presensi Digital
+          Gema Ramadhan Teladan — Presensi Digital
         </span>
         {/* Jarak aman: badge tidak menempel ke judul di bawahnya */}
         <div className="mt-7">
           <BrandHeader />
         </div>
         <p className="animate-rise-1 mt-5 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Sistem presensi digital untuk kegiatan <span className="font-bold text-[var(--gold)]">Salam Awal Al Uswah</span>.
+          Sistem presensi digital untuk kegiatan <span className="font-bold text-[var(--gold)]">Gema Ramadhan Teladan</span>.
           Masuk sebagai peserta untuk menampilkan kode QR presensi, atau sebagai panitia untuk memverifikasi dan merekap kehadiran.
         </p>
 
-        {/* Marquee tiga kegiatan */}
+        {/* Marquee dua kegiatan */}
         <div className="animate-rise-2 mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
           {[
-            { icon: GraduationCap, label: "Studium Generale", color: "var(--gold)" },
-            { icon: MoonIcon, label: "Mabit", color: "var(--purple)" },
-            { icon: UtensilsCrossed, label: "Konsumsi", color: "var(--blue)" },
+            { icon: MoonIcon, label: "Kehadiran GRT Night", color: "var(--purple)" },
+            { icon: UtensilsCrossed, label: "Konsumsi GRT Night", color: "var(--gold)" },
           ].map((e) => (
             <span
               key={e.label}
@@ -191,7 +190,7 @@ export function AppRoot({ participant, codes, committee, demoActive, recaps, acc
 
       {/* Footer hak cipta */}
       <p className="animate-rise-4 text-center text-[11px] text-muted-foreground/70">
-        © Salam Awal Al Uswah 1448 H
+        © Gema Ramadhan Teladan 1448 H
       </p>
     </div>
   )
