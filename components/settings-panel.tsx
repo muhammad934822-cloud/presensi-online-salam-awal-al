@@ -130,7 +130,7 @@ export function SettingsPanel({
             className={
               "relative h-9 w-[4.5rem] shrink-0 rounded-full border transition-all duration-500 " +
               (theme === "dark"
-                ? "border-white/20 bg-[oklch(0.2_0.03_255)]"
+                ? "border-[color-mix(in_oklch,var(--foreground)_20%,transparent)] bg-[oklch(0.2_0.03_255)]"
                 : "border-black/10 bg-sky-200")
             }
             aria-label="Ganti tema"
@@ -228,7 +228,7 @@ export function SettingsPanel({
       <GlassCard className="animate-rise-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-[var(--gold)]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[color-mix(in_oklch,var(--foreground)_10%,transparent)] text-[var(--gold)]">
               {soundOn ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
             </span>
             <div className="min-w-0">
@@ -260,7 +260,7 @@ export function SettingsPanel({
               }}
               className={
                 "relative h-7 w-12 rounded-full transition-colors duration-300 " +
-                (soundOn ? "bg-emerald-400/80" : "bg-white/15")
+                (soundOn ? "bg-emerald-400/80" : "bg-[color-mix(in_oklch,var(--foreground)_15%,transparent)]")
               }
             >
               <span

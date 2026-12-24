@@ -46,7 +46,7 @@ export function AccountsSection({
       <div className="mb-3 flex items-center gap-2 px-1">
         <Users className="h-5 w-5 text-[var(--gold)]" />
         <h3 className="font-serif text-lg font-semibold text-foreground">Daftar Akun Peserta</h3>
-        <span className="ml-auto rounded-full border border-[var(--line)] bg-white/[0.05] px-2.5 py-0.5 text-xs tabular-nums text-muted-foreground">
+        <span className="ml-auto rounded-full border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] px-2.5 py-0.5 text-xs tabular-nums text-muted-foreground">
           {accounts.length} akun
         </span>
       </div>
@@ -68,7 +68,7 @@ export function AccountsSection({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Cari nama, kelas, atau nomor presensi…"
-          className="w-full rounded-2xl border border-[var(--line)] bg-white/[0.06] py-2.5 pl-10 pr-4 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-[var(--gold)] focus:ring-2 focus:ring-[var(--gold)]/30"
+          className="w-full rounded-2xl border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_6%,transparent)] py-2.5 pl-10 pr-4 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-[var(--gold)] focus:ring-2 focus:ring-[var(--gold)]/30"
         />
       </div>
 
@@ -78,7 +78,7 @@ export function AccountsSection({
       </p>
 
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-white/15 bg-white/[0.03] px-4 py-8 text-center">
+        <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-[color-mix(in_oklch,var(--foreground)_15%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_3%,transparent)] px-4 py-8 text-center">
           <Users className="h-8 w-8 text-muted-foreground/60" />
           <p className="text-sm text-muted-foreground">
             {accounts.length === 0 ? "Belum ada akun peserta terdaftar." : "Tidak ada peserta yang cocok dengan pencarian."}
@@ -92,9 +92,9 @@ export function AccountsSection({
               <li
                 key={a.id}
                 style={{ animationDelay: `${Math.min(i, 12) * 0.04}s` }}
-                className="lift animate-rise flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-[var(--line)] bg-white/[0.05] px-4 py-3"
+                className="lift animate-rise flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] px-4 py-3"
               >
-                <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-xs font-semibold text-foreground">
+                <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[color-mix(in_oklch,var(--foreground)_10%,transparent)] text-xs font-semibold text-foreground">
                   {a.nomorPresensi}
                   <span
                     className={
@@ -122,7 +122,7 @@ export function AccountsSection({
                       onClick={() => onUjicoba(a)}
                       title={`Ujicoba tampilan akun ${a.nama}`}
                       aria-label={`Ujicoba tampilan akun ${a.nama}`}
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--line)] bg-white/[0.04] text-foreground/70 transition hover:border-[var(--purple)]/60 hover:text-[var(--purple)] active:scale-95"
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_4%,transparent)] text-foreground/70 transition hover:border-[var(--purple)]/60 hover:text-[var(--purple)] active:scale-95"
                     >
                       <FlaskConical className="h-4 w-4" />
                     </button>
@@ -142,7 +142,7 @@ export function AccountsSection({
                     </button>
                     <button
                       onClick={() => setConfirmId(null)}
-                      className="inline-flex min-h-9 items-center rounded-xl border border-[var(--line)] px-2.5 py-1.5 text-xs text-foreground transition hover:bg-white/10"
+                      className="inline-flex min-h-9 items-center rounded-xl border border-[var(--line)] px-2.5 py-1.5 text-xs text-foreground transition hover:bg-[color-mix(in_oklch,var(--foreground)_10%,transparent)]"
                     >
                       Batal
                     </button>
@@ -151,7 +151,7 @@ export function AccountsSection({
                   <button
                     onClick={() => setConfirmId(a.id)}
                     aria-label={`Hapus akun ${a.nama}`}
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--line)] bg-white/[0.04] text-foreground/70 transition hover:border-destructive/50 hover:text-destructive active:scale-95"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_4%,transparent)] text-foreground/70 transition hover:border-destructive/50 hover:text-destructive active:scale-95"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

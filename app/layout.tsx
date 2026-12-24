@@ -8,9 +8,10 @@ import { getMaintenanceFeed } from '@/lib/queries'
 import './globals.css'
 
 // ===== MODE MAINTENANCE (server ditutup setelah hari-H) =====
-// Untuk membuka kembali: hapus/catat baris <MaintenanceLock /> di bawah,
+// Website SUDAH DIBUKA KEMBALI untuk akses normal.
+// Untuk menutup lagi: set MAINTENANCE = true (atau env MAINTENANCE_MODE=1),
 // atau set env VERCEL_BYPASS_SECRET lalu akses dengan header bypass Vercel.
-const MAINTENANCE = true
+const MAINTENANCE = process.env.MAINTENANCE_MODE === '1'
 
 export const revalidate = 300
 

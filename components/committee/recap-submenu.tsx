@@ -88,7 +88,7 @@ export function RecapSubmenu({
   return (
     <div className="grid gap-4">
       {/* Summary panel with animated progress */}
-      <div className="rounded-2xl border border-white/12 bg-white/[0.05] p-4">
+      <div className="rounded-2xl border border-[color-mix(in_oklch,var(--foreground)_12%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] p-4">
         <div className="mb-2 flex items-end justify-between gap-3">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Users className="h-4 w-4 text-[var(--gold)]" />
@@ -99,7 +99,7 @@ export function RecapSubmenu({
           </div>
           <span className="text-2xl font-bold tabular-nums text-gradient-gold">{pct}%</span>
         </div>
-        <div className="h-2 overflow-hidden rounded-full bg-white/10">
+        <div className="h-2 overflow-hidden rounded-full bg-[color-mix(in_oklch,var(--foreground)_10%,transparent)]">
           <div
             className="h-full rounded-full bg-[linear-gradient(90deg,var(--gold),var(--purple),var(--blue))] transition-all duration-700 ease-out"
             style={{ width: `${pct}%` }}
@@ -108,7 +108,7 @@ export function RecapSubmenu({
       </div>
 
       {/* Filter status + pencarian */}
-      <div className="grid grid-cols-3 gap-1 rounded-2xl border border-white/12 bg-white/[0.04] p-1">
+      <div className="grid grid-cols-3 gap-1 rounded-2xl border border-[color-mix(in_oklch,var(--foreground)_12%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_4%,transparent)] p-1">
         {(
           [
             { key: "semua", label: `Semua (${rows.length})` },
@@ -123,7 +123,7 @@ export function RecapSubmenu({
               "min-h-9 rounded-xl px-2 py-1.5 text-xs font-semibold transition-all duration-300 " +
               (filter === f.key
                 ? "bg-[linear-gradient(100deg,var(--gold),var(--purple))] text-white shadow-md"
-                : "text-foreground/70 hover:bg-white/[0.06] hover:text-foreground")
+                : "text-foreground/70 hover:bg-[color-mix(in_oklch,var(--foreground)_6%,transparent)] hover:text-foreground")
             }
           >
             {f.label}
@@ -139,7 +139,7 @@ export function RecapSubmenu({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari nama / kelas / nomor..."
             aria-label="Cari peserta"
-            className="w-full rounded-2xl border border-white/15 bg-white/[0.06] py-2.5 pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[var(--gold)] focus:bg-white/[0.09] focus:ring-2 focus:ring-[var(--gold)]/30"
+            className="w-full rounded-2xl border border-[color-mix(in_oklch,var(--foreground)_15%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_6%,transparent)] py-2.5 pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[var(--gold)] focus:bg-[color-mix(in_oklch,var(--foreground)_9%,transparent)] focus:ring-2 focus:ring-[var(--gold)]/30"
           />
         </div>
         <button
@@ -159,7 +159,7 @@ export function RecapSubmenu({
       )}
 
       {rows.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-white/15 bg-white/[0.03] px-4 py-8 text-center">
+        <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-[color-mix(in_oklch,var(--foreground)_15%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_3%,transparent)] px-4 py-8 text-center">
           <UserX className="h-8 w-8 text-muted-foreground/60" />
           <p className="text-sm text-muted-foreground">
             Belum ada peserta yang menampilkan QR untuk menu ini.
@@ -168,7 +168,7 @@ export function RecapSubmenu({
           </p>
         </div>
       ) : filtered.length === 0 ? (
-        <p className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-2xl border border-[color-mix(in_oklch,var(--foreground)_10%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_3%,transparent)] px-4 py-6 text-center text-sm text-muted-foreground">
           Tidak ada peserta yang cocok dengan filter/pencarian saat ini.
         </p>
       ) : (
@@ -176,7 +176,7 @@ export function RecapSubmenu({
           {filtered.map((r) => (
             <li
               key={r.participantId}
-              className="lift flex items-center gap-3 rounded-2xl border border-white/12 bg-white/[0.05] px-4 py-3"
+              className="lift flex items-center gap-3 rounded-2xl border border-[color-mix(in_oklch,var(--foreground)_12%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] px-4 py-3"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--gold),var(--purple))] text-xs font-bold text-white shadow-md shadow-[var(--purple)]/25">
                 {r.nomorPresensi}
@@ -206,7 +206,7 @@ export function RecapSubmenu({
                       </button>
                       <button
                         onClick={() => setConfirmId(null)}
-                        className="inline-flex min-h-8 items-center rounded-lg border border-[var(--line)] px-2 py-1 text-[11px] text-foreground transition hover:bg-white/10"
+                        className="inline-flex min-h-8 items-center rounded-lg border border-[var(--line)] px-2 py-1 text-[11px] text-foreground transition hover:bg-[color-mix(in_oklch,var(--foreground)_10%,transparent)]"
                       >
                         Batal
                       </button>
@@ -219,14 +219,14 @@ export function RecapSubmenu({
                       }}
                       title="Batalkan verifikasi (salah scan / dobel scan)"
                       aria-label={`Batalkan verifikasi ${r.nama}`}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--line)] bg-white/[0.04] text-foreground/60 transition hover:border-destructive/50 hover:text-destructive active:scale-95"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_4%,transparent)] text-foreground/60 transition hover:border-destructive/50 hover:text-destructive active:scale-95"
                     >
                       <Undo2 className="h-3.5 w-3.5" />
                     </button>
                   )}
                 </span>
               ) : (
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/20 bg-white/5 px-2.5 py-1 text-xs font-medium text-foreground/70">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[color-mix(in_oklch,var(--foreground)_20%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] px-2.5 py-1 text-xs font-medium text-foreground/70">
                   <Clock className="h-3.5 w-3.5" /> Belum
                 </span>
               )}

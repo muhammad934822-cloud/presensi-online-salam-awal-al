@@ -69,7 +69,7 @@ export function ActivityList({
 
   if (rows.length === 0) {
     return (
-      <p className="rounded-2xl border border-dashed border-white/15 bg-white/[0.03] px-4 py-6 text-center text-sm text-muted-foreground">
+      <p className="rounded-2xl border border-dashed border-[color-mix(in_oklch,var(--foreground)_15%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_3%,transparent)] px-4 py-6 text-center text-sm text-muted-foreground">
         Belum ada aktivitas tercatat. Riwayat akan terisi otomatis saat scan & kelola akun dimulai.
       </p>
     )
@@ -85,12 +85,12 @@ export function ActivityList({
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Cari pelaku / aksi / keterangan…"
-              className="w-full rounded-xl border border-[var(--line)] bg-white/[0.05] py-2 pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/60 focus:border-[var(--gold)]/60"
+              className="w-full rounded-xl border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] py-2 pl-9 pr-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/60 focus:border-[var(--gold)]/60"
             />
           </label>
           <button
             onClick={exportCsv}
-            className="lift inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--line)] bg-white/[0.05] px-3 py-2 text-xs font-semibold text-foreground transition hover:border-[var(--gold)]/50 hover:bg-white/10 active:scale-95"
+            className="lift inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] px-3 py-2 text-xs font-semibold text-foreground transition hover:border-[var(--gold)]/50 hover:bg-[color-mix(in_oklch,var(--foreground)_10%,transparent)] active:scale-95"
           >
             <Download className="h-3.5 w-3.5 text-[var(--gold)]" /> Export CSV
           </button>
@@ -102,7 +102,7 @@ export function ActivityList({
           <li
             key={a.id}
             style={{ animationDelay: compact ? `${i * 0.04}s` : undefined }}
-            className={"flex items-baseline justify-between gap-3 rounded-xl bg-white/[0.04] px-3 py-2 text-xs transition-colors hover:bg-white/[0.07] " + (compact ? "animate-rise" : "")}
+            className={"flex items-baseline justify-between gap-3 rounded-xl bg-[color-mix(in_oklch,var(--foreground)_4%,transparent)] px-3 py-2 text-xs transition-colors hover:bg-[color-mix(in_oklch,var(--foreground)_7%,transparent)] " + (compact ? "animate-rise" : "")}
           >
             <span className="min-w-0 flex-1">
               <span className="mr-2 inline-block h-2 w-2 shrink-0 translate-y-px rounded-full" style={{ background: accent(a.action) }} aria-hidden="true" />
@@ -137,7 +137,7 @@ export function ActivityPageHeader({ onBack }: { onBack?: () => void }) {
       {onBack && (
         <button
           onClick={onBack}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--line)] bg-white/[0.05] text-foreground/80 transition hover:-translate-x-0.5 hover:border-[var(--gold)]/50 active:scale-95"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] text-foreground/80 transition hover:-translate-x-0.5 hover:border-[var(--gold)]/50 active:scale-95"
           aria-label="Kembali"
         >
           <ArrowLeft className="h-4 w-4" />

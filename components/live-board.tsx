@@ -82,7 +82,7 @@ export function LiveBoardClient({ recaps, latest }: { recaps: Recap; latest: Lat
 
       {/* Ringkasan besar */}
       <section className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <div className="col-span-2 rounded-3xl border border-white/10 bg-white/[0.05] p-6 text-center backdrop-blur-md sm:col-span-1">
+        <div className="col-span-2 rounded-3xl border border-[color-mix(in_oklch,var(--foreground)_10%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] p-6 text-center backdrop-blur-md sm:col-span-1">
           <Users className="mx-auto h-6 w-6 text-[var(--blue)]" />
           <p className="mt-2 text-4xl font-black tabular-nums text-foreground"><AnimatedNumber value={totalShown} /></p>
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Total Peserta</p>
@@ -92,7 +92,7 @@ export function LiveBoardClient({ recaps, latest }: { recaps: Recap; latest: Lat
           const r = recaps[ev] ?? { hadir: 0, total: 0 }
           const pct = r.total ? Math.round((r.hadir / r.total) * 100) : 0
           return (
-            <div key={ev} className="rounded-3xl border border-white/10 bg-white/[0.05] p-5 backdrop-blur-md">
+            <div key={ev} className="rounded-3xl border border-[color-mix(in_oklch,var(--foreground)_10%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] p-5 backdrop-blur-md">
               <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 <meta.icon className="h-4 w-4 text-[var(--gold)]" /> {meta.label}
               </p>
@@ -100,7 +100,7 @@ export function LiveBoardClient({ recaps, latest }: { recaps: Recap; latest: Lat
                 <AnimatedNumber value={r.hadir} />
                 <span className="text-base font-bold text-muted-foreground">/{r.total}</span>
               </p>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-[color-mix(in_oklch,var(--foreground)_10%,transparent)]">
                 <div
                   className={`h-full rounded-full bg-gradient-to-r ${meta.ring} transition-all duration-700 ease-out`}
                   style={{ width: `${pct}%` }}
@@ -112,7 +112,7 @@ export function LiveBoardClient({ recaps, latest }: { recaps: Recap; latest: Lat
       </section>
 
       {/* Feed kehadiran terbaru */}
-      <section className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md">
+      <section className="rounded-3xl border border-[color-mix(in_oklch,var(--foreground)_10%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_4%,transparent)] p-6 backdrop-blur-md">
         <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">
           <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Baru Saja Hadir
         </h2>
@@ -132,7 +132,7 @@ export function LiveBoardClient({ recaps, latest }: { recaps: Recap; latest: Lat
                     "flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 " +
                     (isNew
                       ? "animate-slide-fade border-[var(--gold)]/50 bg-[var(--gold)]/10"
-                      : "border-white/8 bg-white/[0.03]")
+                      : "border-[color-mix(in_oklch,var(--foreground)_8%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_3%,transparent)]")
                   }
                 >
                   <div className="flex min-w-0 items-center gap-3">

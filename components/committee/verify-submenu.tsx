@@ -38,7 +38,7 @@ function SuccessOverlay({ result, onDone }: { result: SuccessResult; onDone: () 
       <div className="relative flex flex-col items-center px-6 text-center">
         {/* Ring burst di belakang lingkaran centang */}
         <div className="absolute left-1/2 top-[70px] -translate-x-1/2 -translate-y-1/2">
-          <div className="animate-ring-burst h-40 w-40 rounded-full border-4 border-white/70 sm:h-52 sm:w-52" />
+          <div className="animate-ring-burst h-40 w-40 rounded-full border-4 border-[color-mix(in_oklch,var(--foreground)_70%,transparent)] sm:h-52 sm:w-52" />
         </div>
         <div className="animate-stamp relative flex h-36 w-36 items-center justify-center rounded-full bg-white shadow-2xl sm:h-48 sm:w-48">
           <svg viewBox="0 0 52 52" className="check-draw h-24 w-24 sm:h-32 sm:w-32" aria-hidden="true">
@@ -73,7 +73,7 @@ function SuccessOverlay({ result, onDone }: { result: SuccessResult; onDone: () 
           {result.nama}
         </p>
         <p className="text-base text-white/85 sm:text-lg">{result.kelas} &middot; No. {result.nomor}</p>
-        <div className="animate-banner-pop mx-auto mt-5 flex items-center gap-2 rounded-2xl border-2 border-white/70 bg-white/15 px-5 py-2.5 backdrop-blur" style={{ animationDelay: "0.25s" }}>
+        <div className="animate-banner-pop mx-auto mt-5 flex items-center gap-2 rounded-2xl border-2 border-[color-mix(in_oklch,var(--foreground)_70%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_15%,transparent)] px-5 py-2.5 backdrop-blur" style={{ animationDelay: "0.25s" }}>
           <CheckCircle2 className="h-7 w-7 text-white" />
           <span className="text-lg font-bold text-white">Hadir — Tercatat di sistem</span>
         </div>
@@ -145,7 +145,7 @@ export function VerifySubmenu({ event }: { event: string }) {
 
       <button
         onClick={() => setScanning((s) => !s)}
-        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/[0.05] px-4 py-3 text-base font-semibold text-foreground transition hover:bg-white/10"
+        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-[color-mix(in_oklch,var(--foreground)_20%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] px-4 py-3 text-base font-semibold text-foreground transition hover:bg-[color-mix(in_oklch,var(--foreground)_10%,transparent)]"
       >
         {scanning ? <CameraOff className="h-5 w-5" /> : <Camera className="h-5 w-5" />}
         {scanning ? "Matikan Kamera" : "Scan dengan Kamera"}
@@ -154,9 +154,9 @@ export function VerifySubmenu({ event }: { event: string }) {
       <QrScanner active={scanning} onResult={onScan} />
 
       <div className="flex items-center gap-3">
-        <div className="h-px flex-1 bg-white/15" />
+        <div className="h-px flex-1 bg-[color-mix(in_oklch,var(--foreground)_15%,transparent)]" />
         <span className="text-xs uppercase tracking-wide text-muted-foreground">atau input manual</span>
-        <div className="h-px flex-1 bg-white/15" />
+        <div className="h-px flex-1 bg-[color-mix(in_oklch,var(--foreground)_15%,transparent)]" />
       </div>
 
       <form
@@ -171,7 +171,7 @@ export function VerifySubmenu({ event }: { event: string }) {
           value={manual}
           onChange={(e) => setManual(e.target.value.replace(/\D/g, "").slice(0, 16))}
           placeholder="Masukkan 16 digit kode unik"
-          className="w-full rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3 text-center font-mono text-lg tracking-[0.2em] text-foreground outline-none focus:border-[var(--gold)] focus:ring-2 focus:ring-[var(--gold)]/40"
+          className="w-full rounded-2xl border border-[color-mix(in_oklch,var(--foreground)_15%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_6%,transparent)] px-4 py-3 text-center font-mono text-lg tracking-[0.2em] text-foreground outline-none focus:border-[var(--gold)] focus:ring-2 focus:ring-[var(--gold)]/40"
         />
         <GradientButton type="submit" disabled={pending || manual.length !== 16}>
           <ScanLine className="h-5 w-5" /> {pending ? "Memverifikasi..." : "Verifikasi Kode"}

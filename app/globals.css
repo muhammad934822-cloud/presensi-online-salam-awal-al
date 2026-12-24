@@ -38,28 +38,29 @@
 
 :root {
   color-scheme: dark;
-  --background: oklch(0.12 0.018 255);
-  --foreground: oklch(0.96 0.008 255);
-  --card: oklch(0.17 0.022 255);
-  --card-foreground: oklch(0.96 0.008 255);
-  --popover: oklch(0.16 0.022 255);
-  --popover-foreground: oklch(0.96 0.008 255);
-  --primary: oklch(0.78 0.14 82);
+  /* Palet malam yang lebih dalam, sedikit lebih hangat — lebih nyaman dilihat */
+  --background: oklch(0.135 0.022 265);
+  --foreground: oklch(0.965 0.006 255);
+  --card: oklch(0.185 0.026 262);
+  --card-foreground: oklch(0.965 0.006 255);
+  --popover: oklch(0.175 0.026 262);
+  --popover-foreground: oklch(0.965 0.006 255);
+  --primary: oklch(0.81 0.135 84);
   --primary-foreground: oklch(0.16 0.02 255);
-  --secondary: oklch(0.24 0.028 255);
+  --secondary: oklch(0.25 0.03 260);
   --secondary-foreground: oklch(0.96 0.008 255);
-  --muted: oklch(0.2 0.02 255);
-  --muted-foreground: oklch(0.67 0.018 255);
-  --accent: oklch(0.68 0.12 235);
+  --muted: oklch(0.215 0.024 260);
+  --muted-foreground: oklch(0.7 0.02 258);
+  --accent: oklch(0.72 0.13 235);
   --accent-foreground: oklch(0.12 0.018 255);
-  --destructive: oklch(0.62 0.2 25);
-  --border: oklch(0.92 0.01 255 / 12%);
-  --input: oklch(0.92 0.01 255 / 14%);
-  --ring: oklch(0.78 0.14 82);
-  --radius: 0.65rem;
-  --gold: oklch(0.78 0.14 82);
-  --purple: oklch(0.54 0.1 290);
-  --blue: oklch(0.68 0.12 235);
+  --destructive: oklch(0.66 0.2 25);
+  --border: oklch(0.92 0.01 255 / 13%);
+  --input: oklch(0.92 0.01 255 / 15%);
+  --ring: oklch(0.81 0.135 84);
+  --radius: 0.75rem;
+  --gold: oklch(0.81 0.135 84);
+  --purple: oklch(0.58 0.13 290);
+  --blue: oklch(0.72 0.13 235);
 }
 
 @layer base {
@@ -75,6 +76,43 @@
   ::selection {
     background: color-mix(in oklch, var(--gold) 40%, transparent);
   }
+  /* Scrollbar halus & serasi dengan tema */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--gold) 35%, transparent) transparent;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklch, var(--foreground) 18%, transparent);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklch, var(--gold) 45%, transparent);
+  }
+  /* Fokus keyboard yang konsisten & elegan */
+  :focus-visible {
+    outline: 2px solid color-mix(in oklch, var(--gold) 70%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+/* Surface kaca berbasis token — otomatis menyesuaikan tema gelap/terang */
+.surface {
+  background: color-mix(in oklch, var(--card) 62%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.surface-strong {
+  background: color-mix(in oklch, var(--card) 86%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.surface-muted {
+  background: color-mix(in oklch, var(--muted) 55%, transparent);
+}
+.ring-soft {
+  box-shadow: inset 0 1px 0 color-mix(in oklch, var(--foreground) 8%, transparent);
 }
 
 /* ---------- Custom animations & interactive flourishes ---------- */
@@ -284,35 +322,35 @@
 /* ---------- Token surfaces (tema gelap default) ---------- */
 :root {
   --line: oklch(0.92 0.01 255 / 14%);
-  --panel: oklch(0.16 0.024 255 / 0.82);
+  --panel: oklch(0.175 0.026 262 / 0.85);
 }
 
 /* ---------- Light theme ("Terang") — palet hangat & mudah dibaca, bukan sekadar invers hitam/putih ---------- */
 .theme-light {
   color-scheme: light;
-  --background: oklch(0.965 0.012 85);
-  --foreground: oklch(0.24 0.03 258);
-  --card: oklch(0.995 0.006 85);
-  --card-foreground: oklch(0.24 0.03 258);
-  --popover: oklch(0.995 0.006 85);
-  --popover-foreground: oklch(0.24 0.03 258);
-  --primary: oklch(0.55 0.13 75);
+  --background: oklch(0.972 0.009 90);
+  --foreground: oklch(0.235 0.03 258);
+  --card: oklch(0.998 0.004 90);
+  --card-foreground: oklch(0.235 0.03 258);
+  --popover: oklch(0.998 0.004 90);
+  --popover-foreground: oklch(0.235 0.03 258);
+  --primary: oklch(0.54 0.125 72);
   --primary-foreground: oklch(0.99 0.004 255);
-  --secondary: oklch(0.93 0.016 85);
-  --secondary-foreground: oklch(0.24 0.03 258);
-  --muted: oklch(0.93 0.014 85);
-  --muted-foreground: oklch(0.42 0.025 258);
-  --accent: oklch(0.5 0.14 235);
+  --secondary: oklch(0.938 0.014 88);
+  --secondary-foreground: oklch(0.235 0.03 258);
+  --muted: oklch(0.94 0.012 88);
+  --muted-foreground: oklch(0.46 0.022 258);
+  --accent: oklch(0.5 0.13 235);
   --accent-foreground: oklch(0.99 0.004 255);
   --destructive: oklch(0.55 0.21 25);
-  --border: oklch(0.4 0.03 85 / 18%);
+  --border: oklch(0.4 0.03 85 / 17%);
   --input: oklch(0.4 0.03 85 / 20%);
-  --ring: oklch(0.55 0.13 75);
-  --gold: oklch(0.55 0.13 75);
-  --purple: oklch(0.46 0.16 290);
-  --blue: oklch(0.48 0.15 235);
-  --line: oklch(0.35 0.03 258 / 16%);
-  --panel: oklch(0.99 0.008 85 / 0.92);
+  --ring: oklch(0.54 0.125 72);
+  --gold: oklch(0.54 0.125 72);
+  --purple: oklch(0.47 0.155 290);
+  --blue: oklch(0.5 0.14 235);
+  --line: oklch(0.35 0.03 258 / 15%);
+  --panel: oklch(0.995 0.006 88 / 0.94);
 }
 
 /* ---------- Tema terang: koreksi elemen hardcode (overlay putih, teks putih di atas gradien, latar gelap) ---------- */

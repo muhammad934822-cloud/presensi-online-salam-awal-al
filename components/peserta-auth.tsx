@@ -66,7 +66,7 @@ function ProsedurList() {
     "Maksimal respon 60 menit — pantau status lewat menu Tinjau Permintaan.",
   ]
   return (
-    <div className="rounded-2xl border border-[var(--line)] bg-white/[0.04] px-4 py-3.5">
+    <div className="rounded-2xl border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_4%,transparent)] px-4 py-3.5">
       <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--gold)]">
         <ListChecks className="h-3.5 w-3.5" /> Prosedur Permintaan Reset Password
       </p>
@@ -124,7 +124,7 @@ function HelpResult({
 
       {/* Status */}
       {status === "pending" ? (
-        <div className="grid gap-2 rounded-2xl border border-[var(--line)] bg-white/[0.04] px-4 py-3.5 text-sm">
+        <div className="grid gap-2 rounded-2xl border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_4%,transparent)] px-4 py-3.5 text-sm">
           <p className="flex items-center gap-2 font-semibold text-foreground">
             <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[var(--blue)]" /> Permintaan sedang diproses panitia
           </p>
@@ -717,7 +717,7 @@ export function PesertaAuth({ onBack }: { onBack: () => void }) {
               }}
               className="grid gap-4"
             >
-              <p className="rounded-2xl border border-[var(--line)] bg-white/[0.04] px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+              <p className="rounded-2xl border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_4%,transparent)] px-4 py-3 text-xs leading-relaxed text-muted-foreground">
                 Masukkan <b className="text-foreground/90">kode tinjau 6 karakter</b> yang kamu terima saat mengirim permintaan reset. Status akan muncul di sini dan diperbarui otomatis.
               </p>
               <TextField

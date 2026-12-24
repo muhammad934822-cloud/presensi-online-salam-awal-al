@@ -40,7 +40,7 @@ export function AppRoot({ participant, codes, committee, demoActive, recaps, acc
         {/* Jam BESAR sebagai jam utama halaman depan */}
         <LiveClock size="lg" />
         <div className="animate-rise-2 mx-auto max-w-md">
-          <span className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-[1.75rem] bg-[linear-gradient(135deg,var(--gold),var(--purple)_60%,var(--blue))] text-white shadow-xl shadow-[var(--purple)]/30">
+          <span className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-[1.75rem] bg-[linear-gradient(135deg,var(--gold),var(--purple)_60%,var(--blue))] text-white shadow-xl shadow-[color-mix(in_oklch,var(--purple)_35%,transparent)]">
             {isPanitia ? <ShieldCheck className="h-10 w-10" /> : <GraduationCap className="h-10 w-10" />}
           </span>
           <h2 className="font-serif text-2xl font-bold text-foreground">
@@ -54,7 +54,7 @@ export function AppRoot({ participant, codes, committee, demoActive, recaps, acc
         </div>
         <button
           onClick={() => setOpenDash(true)}
-          className="lift sheen-host animate-rise-3 group mx-auto inline-flex min-h-14 items-center gap-2 rounded-2xl bg-[linear-gradient(100deg,var(--gold),var(--purple)_55%,var(--blue))] bg-[length:200%_100%] px-8 py-4 text-base font-bold text-white shadow-lg shadow-[var(--purple)]/40 transition-all duration-300 hover:bg-right hover:shadow-xl active:scale-[0.98]"
+          className="lift sheen-host animate-rise-3 group mx-auto inline-flex min-h-14 items-center gap-2 rounded-2xl bg-[linear-gradient(100deg,var(--gold),var(--purple)_55%,var(--blue))] bg-[length:200%_100%] px-8 py-4 text-base font-bold text-white shadow-lg shadow-[color-mix(in_oklch,var(--purple)_40%,transparent)] transition-all duration-300 hover:bg-right hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.98]"
         >
           <LayoutDashboard className="h-5 w-5 transition-transform duration-300 group-hover:rotate-6" />
           Buka Dashboard
@@ -100,7 +100,7 @@ export function AppRoot({ participant, codes, committee, demoActive, recaps, acc
       <LiveClock size="lg" />
       <div className="text-center sm:text-left">
         {/* Badge meriah */}
-        <span className="animate-rise inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs font-semibold text-foreground/90 backdrop-blur">
+        <span className="surface ring-soft animate-rise inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-1.5 text-xs font-semibold text-foreground/90">
           <Sparkles className="h-3.5 w-3.5 text-[var(--gold)]" aria-hidden="true" />
           Salam Awal Al Uswah — Presensi Digital
         </span>
@@ -122,7 +122,7 @@ export function AppRoot({ participant, codes, committee, demoActive, recaps, acc
           ].map((e) => (
             <span
               key={e.label}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-foreground/85 backdrop-blur"
+              className="surface ring-soft inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] px-3 py-1.5 text-xs font-medium text-foreground/85"
             >
               <e.icon className="h-3.5 w-3.5" style={{ color: e.color }} aria-hidden="true" />
               {e.label}
@@ -134,10 +134,10 @@ export function AppRoot({ participant, codes, committee, demoActive, recaps, acc
       <div className="grid gap-4 sm:grid-cols-2">
         <button
           onClick={() => setChoice("peserta")}
-          className="lift sheen-host animate-rise-2 group relative flex min-h-40 flex-col items-start gap-4 overflow-hidden rounded-3xl border border-white/12 bg-gradient-to-br from-white/[0.08] to-white/[0.03] p-6 text-left backdrop-blur-xl hover:border-[var(--gold)]/60"
+          className="lift surface ring-soft sheen-host animate-rise-2 group relative flex min-h-40 flex-col items-start gap-4 overflow-hidden rounded-3xl border border-[var(--line)] p-6 text-left hover:border-[var(--gold)]/60"
         >
           <span className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[radial-gradient(circle,var(--gold)_0%,transparent_70%)] opacity-20 transition-opacity duration-300 group-hover:opacity-40" />
-          <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,var(--gold),#e8c87a)] text-[oklch(0.2_0.03_255)] shadow-lg shadow-[var(--gold)]/30 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+          <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,var(--gold),#e8c87a)] text-[oklch(0.2_0.03_255)] shadow-lg shadow-[color-mix(in_oklch,var(--gold)_35%,transparent)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
             <GraduationCap className="h-7 w-7" aria-hidden="true" />
           </span>
           <span className="relative min-w-0 flex-1">
@@ -153,10 +153,10 @@ export function AppRoot({ participant, codes, committee, demoActive, recaps, acc
 
         <button
           onClick={() => setChoice("panitia")}
-          className="lift sheen-host animate-rise-3 group relative flex min-h-40 flex-col items-start gap-4 overflow-hidden rounded-3xl border border-white/12 bg-gradient-to-br from-white/[0.08] to-white/[0.03] p-6 text-left backdrop-blur-xl hover:border-[var(--blue)]/60"
+          className="lift surface ring-soft sheen-host animate-rise-3 group relative flex min-h-40 flex-col items-start gap-4 overflow-hidden rounded-3xl border border-[var(--line)] p-6 text-left hover:border-[var(--blue)]/60"
         >
           <span className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[radial-gradient(circle,var(--blue)_0%,transparent_70%)] opacity-20 transition-opacity duration-300 group-hover:opacity-40" />
-          <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,var(--blue),var(--purple))] text-white shadow-lg shadow-[var(--blue)]/30 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+          <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,var(--blue),var(--purple))] text-white shadow-lg shadow-[color-mix(in_oklch,var(--blue)_35%,transparent)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
             <ShieldCheck className="h-7 w-7" aria-hidden="true" />
           </span>
           <span className="relative min-w-0 flex-1">
@@ -180,7 +180,7 @@ export function AppRoot({ participant, codes, committee, demoActive, recaps, acc
         ].map((f, i) => (
           <div
             key={f.label}
-            className={`lift group rounded-2xl border border-white/8 bg-white/[0.04] px-2 py-3 backdrop-blur-sm transition-colors hover:border-[var(--gold)]/40 `}
+            className={`lift surface ring-soft group rounded-2xl border border-[var(--line)] px-2 py-3 transition-colors hover:border-[var(--gold)]/40 `}
           >
             <f.icon className="mx-auto mb-1.5 h-4 w-4 text-[var(--gold)] transition-transform duration-300 group-hover:scale-125" aria-hidden="true" />
             <p className="text-xs font-semibold text-foreground">{f.label}</p>

@@ -134,11 +134,11 @@ export function CommitteeHome({
               const waited = Math.max(0, Math.floor((Date.now() - h.createdAt.getTime()) / 60_000))
               const overdue = waited >= 60
               return (
-                <li key={h.kode} className="px-4 py-3 transition-colors hover:bg-white/[0.04]">
+                <li key={h.kode} className="px-4 py-3 transition-colors hover:bg-[color-mix(in_oklch,var(--foreground)_4%,transparent)]">
                   {/* Baris identitas */}
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span className="min-w-0 flex-1 break-words text-sm font-semibold text-foreground">{h.nama}</span>
-                    <span className="shrink-0 rounded-lg border border-[var(--line)] bg-white/[0.05] px-2 py-0.5 font-mono text-[11px] font-bold tracking-[0.18em] text-[var(--gold)]">
+                    <span className="shrink-0 rounded-lg border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] px-2 py-0.5 font-mono text-[11px] font-bold tracking-[0.18em] text-[var(--gold)]">
                       {h.kode}
                     </span>
                   </div>
@@ -212,7 +212,7 @@ export function CommitteeHome({
                         <span className="min-w-0 truncate font-medium text-foreground/85">{EVENT_LABELS[ev]}</span>
                         <span className="shrink-0 tabular-nums text-muted-foreground">{v}/{rows.length}</span>
                       </div>
-                      <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                      <div className="h-1.5 overflow-hidden rounded-full bg-[color-mix(in_oklch,var(--foreground)_10%,transparent)]">
                         <div
                           className="h-full rounded-full bg-[linear-gradient(90deg,var(--gold),var(--purple),var(--blue))] transition-all duration-700 ease-out"
                           style={{ width: `${Math.max(p, v > 0 ? 4 : 0)}%` }}
@@ -242,7 +242,7 @@ export function CommitteeHome({
                 setSection("presensi")
               }}
               style={{ animationDelay: `${0.1 + i * 0.1}s` }}
-              className="lift sheen-host animate-rise group relative flex flex-col items-start gap-3 overflow-hidden rounded-3xl border border-white/12 bg-gradient-to-br from-white/[0.08] to-white/[0.03] p-4 text-left backdrop-blur-xl hover:border-[var(--gold)]/60"
+              className="lift sheen-host animate-rise group relative flex flex-col items-start gap-3 overflow-hidden rounded-3xl border border-[color-mix(in_oklch,var(--foreground)_12%,transparent)] bg-gradient-to-br from-white/[0.08] to-white/[0.03] p-4 text-left backdrop-blur-xl hover:border-[var(--gold)]/60"
             >
               <span className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[radial-gradient(circle,var(--gold)_0%,transparent_70%)] opacity-15 transition-opacity duration-300 group-hover:opacity-35" />
               <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--gold)] via-[var(--purple)] to-[var(--blue)] text-white shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
@@ -262,7 +262,7 @@ export function CommitteeHome({
         })}
       </div>
 
-      <p className="mt-4 rounded-2xl border border-dashed border-white/15 bg-white/[0.03] px-4 py-3 text-center text-xs leading-relaxed text-muted-foreground">
+      <p className="mt-4 rounded-2xl border border-dashed border-[color-mix(in_oklch,var(--foreground)_15%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_3%,transparent)] px-4 py-3 text-center text-xs leading-relaxed text-muted-foreground">
         <Lightbulb className="mr-1 inline h-3.5 w-3.5 -translate-y-px text-[var(--gold)]" aria-hidden="true" /> Buka menu <b>Presensi</b> di sidebar untuk scan QR & rekap per kegiatan, atau{" "}
         <b>Daftar Peserta</b> untuk mengelola akun & mereset password peserta.
       </p>
@@ -340,7 +340,7 @@ export function CommitteeHome({
                   setTab("verifikasi")
                 }}
                 style={{ animationDelay: `${i * 0.08}s` }}
-                className="lift animate-rise group flex items-center gap-4 rounded-3xl border border-white/12 bg-white/[0.05] p-4 text-left backdrop-blur-xl transition hover:border-[var(--gold)]/50 hover:bg-white/[0.09]"
+                className="lift animate-rise group flex items-center gap-4 rounded-3xl border border-[color-mix(in_oklch,var(--foreground)_12%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] p-4 text-left backdrop-blur-xl transition hover:border-[var(--gold)]/50 hover:bg-[color-mix(in_oklch,var(--foreground)_9%,transparent)]"
               >
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--gold)] via-[var(--purple)] to-[var(--blue)] text-white transition-transform duration-300 group-hover:scale-110">
                   <Icon className="h-6 w-6" />
@@ -366,13 +366,13 @@ export function CommitteeHome({
             >
               <Activity className="h-4 w-4" /> Ganti kegiatan
             </button>
-            <span className="rounded-full border border-[var(--line)] bg-white/[0.05] px-3 py-1 text-xs font-semibold text-[var(--gold)]">
+            <span className="rounded-full border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] px-3 py-1 text-xs font-semibold text-[var(--gold)]">
               {EVENT_LABELS[selected]}
             </span>
           </div>
 
           <GlassCard>
-            <div className="mb-5 grid grid-cols-2 gap-1 rounded-2xl border border-white/12 bg-white/[0.04] p-1">
+            <div className="mb-5 grid grid-cols-2 gap-1 rounded-2xl border border-[color-mix(in_oklch,var(--foreground)_12%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_4%,transparent)] p-1">
               {(["verifikasi", "rekap"] as const).map((t) => (
                 <button
                   key={t}
@@ -425,7 +425,7 @@ export function CommitteeHome({
       <div className="mb-4 flex items-center gap-3">
         <button
           onClick={() => setSection("beranda")}
-          className="inline-flex h-9 shrink-0 items-center gap-1 rounded-xl border border-[var(--line)] bg-white/[0.05] px-2.5 text-xs text-foreground/80 transition hover:-translate-x-0.5 hover:border-[var(--gold)]/50 active:scale-95"
+          className="inline-flex h-9 shrink-0 items-center gap-1 rounded-xl border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] px-2.5 text-xs text-foreground/80 transition hover:-translate-x-0.5 hover:border-[var(--gold)]/50 active:scale-95"
         >
           <ChevronRight className="h-3.5 w-3.5 rotate-180" /> Beranda
         </button>
@@ -447,7 +447,7 @@ export function CommitteeHome({
       <div className="mb-4 flex items-center gap-3">
         <button
           onClick={() => setSection("beranda")}
-          className="inline-flex h-9 shrink-0 items-center gap-1 rounded-xl border border-[var(--line)] bg-white/[0.05] px-2.5 text-xs text-foreground/80 transition hover:-translate-x-0.5 hover:border-[var(--gold)]/50 active:scale-95"
+          className="inline-flex h-9 shrink-0 items-center gap-1 rounded-xl border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] px-2.5 text-xs text-foreground/80 transition hover:-translate-x-0.5 hover:border-[var(--gold)]/50 active:scale-95"
         >
           <ChevronRight className="h-3.5 w-3.5 rotate-180" /> Beranda
         </button>
@@ -475,7 +475,7 @@ export function CommitteeHome({
                     return (
                       <li key={ev + c.kelas} className="flex items-center gap-2 text-xs">
                         <span className="w-16 shrink-0 break-words font-medium text-foreground/85">{c.kelas}</span>
-                        <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-white/10">
+                        <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[color-mix(in_oklch,var(--foreground)_10%,transparent)]">
                           <span
                             className="block h-full rounded-full bg-[linear-gradient(90deg,var(--blue),var(--purple))] transition-all duration-700"
                             style={{ width: `${Math.max(pct, c.hadir > 0 ? 6 : 0)}%` }}

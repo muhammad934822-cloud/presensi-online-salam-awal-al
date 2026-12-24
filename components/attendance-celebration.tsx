@@ -110,7 +110,7 @@ export function AttendanceCelebration({ initial }: { initial: Status }) {
         </span>
 
         <div className="relative flex items-center gap-4">
-          <span className="pulse-success flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white/15">
+          <span className="pulse-success flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_oklch,var(--foreground)_15%,transparent)]">
             <CheckCircle2 className="h-10 w-10 text-emerald-300" strokeWidth={2.5} />
           </span>
           <div className="min-w-0">

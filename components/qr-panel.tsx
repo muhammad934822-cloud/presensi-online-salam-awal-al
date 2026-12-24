@@ -90,7 +90,7 @@ export function QrPanel({
           className="animate-banner-pop pointer-events-none relative z-10 -mx-2 -mt-2 overflow-hidden rounded-3xl border border-emerald-400/50 bg-[linear-gradient(120deg,oklch(0.3_0.06_160),oklch(0.24_0.05_170))] px-4 py-4 text-center shadow-xl shadow-emerald-500/20"
         >
           <ConfettiRain />
-          <span className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-white/10">
+          <span className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-[color-mix(in_oklch,var(--foreground)_10%,transparent)]">
             <CheckCircle2 className="h-9 w-9 text-emerald-300" />
           </span>
           <p className="text-lg font-extrabold tracking-tight text-emerald-200">Presensi Berhasil!</p>
@@ -157,7 +157,7 @@ export function QrPanel({
           type="button"
           onClick={copyCode}
           title="Salin kode"
-          className="group/code mx-auto inline-flex items-center gap-2 rounded-xl px-2 py-1 transition hover:bg-white/5"
+          className="group/code mx-auto inline-flex items-center gap-2 rounded-xl px-2 py-1 transition hover:bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)]"
         >
           <p className="font-mono text-xl font-semibold tracking-[0.15em] text-foreground">{grouped}</p>
           {copied ? (

@@ -68,7 +68,7 @@ export function QrScanner({
 
   return (
     <div className="grid gap-3">
-      <div className="relative mx-auto aspect-square w-full max-w-xs overflow-hidden rounded-3xl border border-white/20 bg-black">
+      <div className="relative mx-auto aspect-square w-full max-w-xs overflow-hidden rounded-3xl border border-[color-mix(in_oklch,var(--foreground)_20%,transparent)] bg-black">
         <video ref={videoRef} className="h-full w-full object-cover" playsInline muted />
         <div className="pointer-events-none absolute inset-6 rounded-2xl border-2 border-[var(--gold)]/80" />
         {error ? (
@@ -79,7 +79,7 @@ export function QrScanner({
       </div>
       <button
         onClick={() => setFacing((f) => (f === "environment" ? "user" : "environment"))}
-        className="mx-auto inline-flex min-h-11 items-center gap-2 rounded-2xl border border-white/20 bg-white/[0.05] px-4 py-2 text-sm text-foreground transition hover:bg-white/10"
+        className="mx-auto inline-flex min-h-11 items-center gap-2 rounded-2xl border border-[color-mix(in_oklch,var(--foreground)_20%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] px-4 py-2 text-sm text-foreground transition hover:bg-[color-mix(in_oklch,var(--foreground)_10%,transparent)]"
       >
         <SwitchCamera className="h-4 w-4" />
         Kamera {facing === "environment" ? "Belakang" : "Depan"} (ketuk untuk ganti)

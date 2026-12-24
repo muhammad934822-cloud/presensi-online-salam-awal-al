@@ -58,7 +58,7 @@ export function PasswordResetButton({ account }: { account: AccountRow }) {
                 setConfirm(false)
                 setError(null)
               }}
-              className="inline-flex min-h-9 items-center rounded-xl border border-[var(--line)] px-2.5 py-1.5 text-xs text-foreground transition hover:bg-white/10"
+              className="inline-flex min-h-9 items-center rounded-xl border border-[var(--line)] px-2.5 py-1.5 text-xs text-foreground transition hover:bg-[color-mix(in_oklch,var(--foreground)_10%,transparent)]"
             >
               Batal
             </button>
@@ -69,7 +69,7 @@ export function PasswordResetButton({ account }: { account: AccountRow }) {
           onClick={() => setConfirm(true)}
           aria-label={`Reset password ${account.nama}`}
           title="Reset password menjadi 12345678"
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--line)] bg-white/[0.04] text-foreground/70 transition hover:border-[var(--blue)]/60 hover:text-[var(--blue)] active:scale-95"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_4%,transparent)] text-foreground/70 transition hover:border-[var(--blue)]/60 hover:text-[var(--blue)] active:scale-95"
         >
           <RotateCcw className="h-4 w-4" />
         </button>

@@ -49,7 +49,7 @@ export function DemoUjicoba({ demoActive }: { demoActive: boolean }) {
                   "ml-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold " +
                   (demoActive
                     ? "bg-[var(--gold)]/15 text-[var(--gold)]"
-                    : "bg-white/[0.06] text-muted-foreground")
+                    : "bg-[color-mix(in_oklch,var(--foreground)_6%,transparent)] text-muted-foreground")
                 }
               >
                 <span className={"h-1.5 w-1.5 rounded-full " + (demoActive ? "bg-[var(--gold)] animate-pulse-dot" : "bg-muted-foreground/50")} />
@@ -77,7 +77,7 @@ export function DemoUjicoba({ demoActive }: { demoActive: boolean }) {
           ].map(([Icon, label, val], i) => {
             const I = Icon as typeof KeyRound
             return (
-              <div key={i} className="lift flex items-center gap-2 rounded-xl border border-[var(--line)] bg-white/[0.04] px-3 py-2">
+              <div key={i} className="lift flex items-center gap-2 rounded-xl border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_4%,transparent)] px-3 py-2">
                 <I className="h-3.5 w-3.5 shrink-0 text-[var(--gold)]" />
                 <div className="min-w-0">
                   <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">{label as string}</p>
@@ -132,7 +132,7 @@ export function DemoUjicoba({ demoActive }: { demoActive: boolean }) {
         </div>
 
         {/* Panduan singkat */}
-        <ol className="mt-4 grid gap-1.5 rounded-xl border border-dashed border-[var(--line)] bg-white/[0.02] p-3 text-[11px] leading-relaxed text-muted-foreground [counter-reset:step]">
+        <ol className="mt-4 grid gap-1.5 rounded-xl border border-dashed border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_2%,transparent)] p-3 text-[11px] leading-relaxed text-muted-foreground [counter-reset:step]">
           {[
             "Klik Buka Sesi Demo — kamu langsung melihat dashboard persis seperti yang dilihat peserta (menu Beranda, Presensi, Pengaturan).",
             "Buka tab Presensi panitia, scan QR akun demo — centang, confetti, dan suara akan muncul di dashboard demo juga.",

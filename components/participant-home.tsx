@@ -131,7 +131,7 @@ export function ParticipantHome({
               <span className="text-sm text-muted-foreground">/{EVENTS.length}</span>
             </span>
           </div>
-          <div className="h-2.5 overflow-hidden rounded-full bg-white/10">
+          <div className="h-2.5 overflow-hidden rounded-full bg-[color-mix(in_oklch,var(--foreground)_10%,transparent)]">
             <div
               className="gradient-slide h-full rounded-full transition-all duration-1000 ease-out"
               style={{ width: `${Math.max(4, (verifiedCount / EVENTS.length) * 100)}%` }}
@@ -145,7 +145,7 @@ export function ParticipantHome({
                   "flex-1 rounded-lg px-2 py-1 text-center text-[10px] font-semibold transition-all duration-500 " +
                   (codes[ev]?.verifiedAt
                     ? "bg-emerald-400/20 text-emerald-300"
-                    : "bg-white/[0.06] text-muted-foreground")
+                    : "bg-[color-mix(in_oklch,var(--foreground)_6%,transparent)] text-muted-foreground")
                 }
               >
                 {codes[ev]?.verifiedAt ? (
@@ -174,7 +174,7 @@ export function ParticipantHome({
               key={ev}
               onClick={() => goPresensi(ev)}
               style={{ animationDelay: `${0.1 + i * 0.1}s` }}
-              className={`lift sheen-host animate-rise group relative flex flex-col items-start gap-3 overflow-hidden rounded-3xl border border-white/12 bg-gradient-to-br from-white/[0.08] to-white/[0.03] p-4 text-left backdrop-blur-xl ${accent.hoverBorder}`}
+              className={`lift sheen-host animate-rise group relative flex flex-col items-start gap-3 overflow-hidden rounded-3xl border border-[color-mix(in_oklch,var(--foreground)_12%,transparent)] bg-gradient-to-br from-white/[0.08] to-white/[0.03] p-4 text-left backdrop-blur-xl ${accent.hoverBorder}`}
             >
               <span className={`pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-15 transition-opacity duration-300 group-hover:opacity-35 ${accent.glow}`} />
               <span className={`relative flex h-12 w-12 items-center justify-center rounded-2xl shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${accent.iconBg}`}>
@@ -200,7 +200,7 @@ export function ParticipantHome({
         })}
       </div>
 
-      <p className="mt-4 rounded-2xl border border-dashed border-white/15 bg-white/[0.03] px-4 py-3 text-center text-xs leading-relaxed text-muted-foreground">
+      <p className="mt-4 rounded-2xl border border-dashed border-[color-mix(in_oklch,var(--foreground)_15%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_3%,transparent)] px-4 py-3 text-center text-xs leading-relaxed text-muted-foreground">
         <Lightbulb className="mr-1 inline h-3.5 w-3.5 -translate-y-px text-[var(--gold)]" aria-hidden="true" /> Tips: Buka menu <b>Presensi</b> di sidebar saat panitia memanggil, lalu tunjukkan QR-mu.
         Butuh bantuan? Pakai tombol{" "}
         <Settings className="inline h-3 w-3" /> Pengaturan untuk ganti nama atau password.
@@ -223,7 +223,7 @@ export function ParticipantHome({
                 key={ev}
                 onClick={() => setSelected(ev)}
                 style={{ animationDelay: `${i * 0.08}s` }}
-                className="lift animate-rise group flex items-center gap-4 rounded-3xl border border-white/12 bg-white/[0.05] p-4 text-left backdrop-blur-xl transition hover:border-[var(--gold)]/50 hover:bg-white/[0.09]"
+                className="lift animate-rise group flex items-center gap-4 rounded-3xl border border-[color-mix(in_oklch,var(--foreground)_12%,transparent)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] p-4 text-left backdrop-blur-xl transition hover:border-[var(--gold)]/50 hover:bg-[color-mix(in_oklch,var(--foreground)_9%,transparent)]"
               >
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--gold)] via-[var(--purple)] to-[var(--blue)] text-white transition-transform duration-300 group-hover:scale-110">
                   <Icon className="h-6 w-6" />
@@ -251,7 +251,7 @@ export function ParticipantHome({
             >
               <Home className="h-4 w-4" /> Ganti kegiatan
             </button>
-            <span className="rounded-full border border-[var(--line)] bg-white/[0.05] px-3 py-1 text-xs font-semibold text-[var(--gold)]">
+            <span className="rounded-full border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] px-3 py-1 text-xs font-semibold text-[var(--gold)]">
               {EVENT_LABELS[selected]}
             </span>
           </div>

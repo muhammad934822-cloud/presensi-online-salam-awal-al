@@ -16,21 +16,22 @@ export function GlassCard({
     <div
       className={cn(
         "group relative rounded-3xl",
-        // Gradient hairline border wrapper
-        "bg-gradient-to-br from-white/20 via-white/5 to-white/15 p-px shadow-2xl backdrop-blur-xl",
-        glow && "shadow-[var(--purple)]/25",
+        // Gradient hairline border wrapper — warna mengikuti tema
+        "bg-gradient-to-br from-[color-mix(in_oklch,var(--foreground)_18%,transparent)] via-[color-mix(in_oklch,var(--gold)_10%,transparent)] to-[color-mix(in_oklch,var(--blue)_14%,transparent)] p-px shadow-xl backdrop-blur-xl",
+        glow && "shadow-[0_20px_50px_-20px] shadow-[color-mix(in_oklch,var(--purple)_45%,transparent)]",
         className,
       )}
     >
-      <div className="rounded-[calc(1.5rem-1px)] bg-[oklch(0.16_0.024_258/0.82)] p-5">{children}</div>
+      <div className="surface-strong ring-soft rounded-[calc(1.5rem-1px)] p-5">{children}</div>
     </div>
   )
 }
 
 const inputBase =
-  "peer w-full rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3 text-base text-foreground " +
+  "peer w-full rounded-2xl border border-[var(--line)] bg-[color-mix(in_oklch,var(--muted)_45%,transparent)] px-4 py-3 text-base text-foreground " +
   "placeholder:text-muted-foreground outline-none transition-all duration-200 " +
-  "focus:border-[var(--gold)] focus:bg-white/[0.09] focus:ring-2 focus:ring-[var(--gold)]/40"
+  "hover:border-[color-mix(in_oklch,var(--gold)_40%,var(--line))] " +
+  "focus:border-[var(--gold)] focus:bg-[color-mix(in_oklch,var(--card)_70%,transparent)] focus:ring-2 focus:ring-[var(--gold)]/40"
 
 export function TextField({
   label,
@@ -96,7 +97,7 @@ export function GradientButton({
       className={cn(
         "sheen-host inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl px-5 py-3 text-base font-semibold",
         "bg-[linear-gradient(100deg,var(--gold),var(--purple)_55%,var(--blue))] bg-[length:200%_100%] bg-left text-white",
-        "shadow-lg shadow-[var(--purple)]/30 transition-all duration-300 hover:bg-right hover:shadow-xl hover:shadow-[var(--purple)]/40 active:scale-[0.98] disabled:opacity-60",
+        "shadow-lg shadow-[color-mix(in_oklch,var(--purple)_35%,transparent)] transition-all duration-300 hover:bg-right hover:-translate-y-px hover:shadow-xl active:scale-[0.98] disabled:opacity-60",
         className,
       )}
       {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)}
@@ -114,8 +115,8 @@ export function GhostButton({
   return (
     <button
       className={cn(
-        "inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/[0.05] px-5 py-3 text-base font-semibold text-foreground",
-        "transition-all duration-200 hover:-translate-y-px hover:border-white/35 hover:bg-white/10 active:scale-[0.98] disabled:opacity-60",
+        "inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-[var(--line)] surface px-5 py-3 text-base font-semibold text-foreground",
+        "transition-all duration-200 hover:-translate-y-px hover:border-[color-mix(in_oklch,var(--gold)_45%,var(--line))] active:scale-[0.98] disabled:opacity-60",
         className,
       )}
       {...props}

@@ -109,7 +109,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggleTheme}
       aria-label={theme === "dark" ? "Ganti ke tema terang" : "Ganti ke tema gelap"}
       className={
-        "relative inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-[var(--line)] bg-white/[0.05] text-foreground transition-all duration-300 hover:-translate-y-px hover:border-[var(--gold)]/60 hover:bg-white/10 active:scale-95 " +
+        "relative inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-[var(--line)] bg-[color-mix(in_oklch,var(--foreground)_5%,transparent)] text-foreground transition-all duration-300 hover:-translate-y-px hover:border-[var(--gold)]/60 hover:bg-[color-mix(in_oklch,var(--foreground)_10%,transparent)] active:scale-95 " +
         className
       }
     >
